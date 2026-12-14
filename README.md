@@ -1,5 +1,7 @@
 # Scryno
 
+🌐 **[scryno.selimerdinc.com](https://scryno.selimerdinc.com)**
+
 Ücretsiz Android ve iPhone yansıtma uygulaması. Hesap, lisans anahtarı ve ödeme yok.
 
 Android görüntüsü Scryno penceresinin içinde açılır. iPhone, macOS iPhone Mirroring üzerinden açılır. Uygulama kapanınca her iki yansıma da kapanır.
