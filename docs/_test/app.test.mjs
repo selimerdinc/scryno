@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { chromium, startServer, loadSiteRelease } from './helpers.mjs';
 
 const FALLBACK = 'https://github.com/selimerdinc/scryno/releases/latest';
-const PAGE = process.env.SITE_PAGE || '/_test/fixture.html';
+const PAGE = '/';
 
 test('pickRelease scryno', () => {
   const { pickRelease } = loadSiteRelease();
@@ -77,6 +77,6 @@ test('pano varsa kopyalanır', async () => {
   });
   await page.click('[data-copy]');
   await page.waitForFunction(() => document.querySelector('[data-copy]').textContent.includes('Kopyalandı'));
-  assert.equal(await page.evaluate(() => window.__copied), 'brew install --cask scryno');
+  assert.equal(await page.evaluate(() => window.__copied), 'brew tap selimerdinc/scryno https://github.com/selimerdinc/scryno && brew install --cask scryno');
   await page.close();
 });
