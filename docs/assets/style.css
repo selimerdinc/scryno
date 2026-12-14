@@ -4,7 +4,7 @@
   --night-2: #141841;
   --surface: #181c47;
   --line: #2b3070;
-  --indigo: #6366f1;
+  --indigo: #5458e8;
   --indigo-hi: #818cf8;
   --mirror: #3fd6c0;
   --rose: #e86aa6;
@@ -76,9 +76,9 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1
   min-height: 56px; padding: 10px 22px; border-radius: 14px;
   font-weight: 620; font-size: 17px; text-decoration: none; line-height: 1.25;
 }
-.btn small { font-weight: 450; font-size: 13px; opacity: 0.8; }
+.btn small { font-weight: 450; font-size: 13px; }
 .btn-primary { background: var(--indigo); color: #fff; box-shadow: 0 8px 30px -8px rgb(99 102 241 / 0.7); }
-.btn-primary:hover { background: #5458e8; color: #fff; }
+.btn-primary:hover { background: #4649d8; color: #fff; }
 .btn-ghost { color: var(--text); border: 1px solid var(--line); }
 .btn-ghost:hover { border-color: var(--indigo-hi); }
 

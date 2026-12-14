@@ -98,3 +98,33 @@ test('404', async () => {
   assert.equal(await page.getAttribute('meta[name=robots]', 'content'), 'noindex');
   await ctx.close();
 });
+
+// WCAG göreli parlaklık; opacity ön plan rengine karıştırılır
+function contrastOf(fg, bg, alpha) {
+  const lum = (c) => { const v = c.map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const mix = fg.map((c, i) => c * alpha + bg[i] * (1 - alpha));
+  const [a, b] = [lum(mix), lum(bg)].sort((x, y) => y - x);
+  return (a + 0.05) / (b + 0.05);
+}
+
+test('indir butonu AA kontrast', async () => {
+  const { ctx, page } = await open();
+  const parts = await page.evaluate(() => {
+    const rgb = (s) => s.match(/[\d.]+/g).slice(0, 3).map(Number);
+    const btn = document.querySelector('.btn-primary');
+    const bg = rgb(getComputedStyle(btn).backgroundColor);
+    return [btn, btn.querySelector('small')].map((el) => ({ fg: rgb(getComputedStyle(el).color), bg,
+      alpha: Number(getComputedStyle(el).opacity) * (el === btn ? 1 : Number(getComputedStyle(btn).opacity)) }));
+  });
+  for (const p of parts) assert.ok(contrastOf(p.fg, p.bg, p.alpha) >= 4.5, `kontrast ${contrastOf(p.fg, p.bg, p.alpha).toFixed(2)}`);
+  await ctx.close();
+});
+
+test('gatekeeper macOS 15 yolu', async () => {
+  const { ctx, page } = await open();
+  const k = (await page.textContent('#kurulum')).toLowerCase();
+  assert.ok(k.includes('gizlilik ve güvenlik'));
+  assert.ok(k.includes('yine de aç'));
+  await ctx.close();
+});
